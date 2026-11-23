@@ -9,6 +9,7 @@ body.dark{--bg:#211f1d;--paper:#2c2926;--ink:#f1e8dc;--muted:#c2b5a6;--wine:#e0b
 <header><div class="cross">✝</div><h1>Camino de oración</h1><div class="tag">Solo tú y el Señor</div><div class="eyebrow">UN MOMENTO PARA DIOS</div></header>
 <main id="home" class="screen active">
 <div class="hero"><div class="eyebrow" style="color:#ead2ad">Bienvenido</div><h2>Haz un momento de silencio</h2><p>Deja a un lado las prisas. Este es tu espacio para orar con calma.</p></div>
+<div id="novenaSeasonBanner" class="notice" style="display:none;margin-top:14px"><strong>Preparación para la Inmaculada Concepción</strong><br>Del 29 de noviembre al 7 de diciembre. <button class="secondary" style="margin-top:8px" onclick="show('novenas')">Rezar la novena</button></div>
 <h2 class="section">Comienza tu oración</h2><div class="grid">
 <button class="card" onclick="openRosary()"><span class="ico">📿</span><strong>Santo Rosario</strong><small>El Rosario, guiado oración a oración</small></button>
 <button class="card" onclick="show('gospel')"><span class="ico">📖</span><strong>Evangelio de hoy</strong><small>Lectura y reflexión</small></button>
@@ -23,7 +24,8 @@ body.dark{--bg:#211f1d;--paper:#2c2926;--ink:#f1e8dc;--muted:#c2b5a6;--wine:#e0b
 <section id="gospel" class="screen"><button class="back" onclick="show('home')">← Inicio</button><h2>Evangelio de hoy</h2><div class="panel"><p>Esta sección se conectará a una fuente fiable de lecturas litúrgicas y textos autorizados.</p><div class="notice">En esta maqueta no mostramos una lectura inventada ni una cita sin verificar. Incorporaremos el Evangelio diario cuando estén resueltos la fuente, los permisos de uso y el calendario litúrgico.</div><h3>Oración para comenzar</h3><p class="prayer">Señor, abre mi corazón a tu Palabra. Enséñame a escucharte con humildad y a llevar tu amor a los demás. Amén.</p></div></section>
 <section id="chaplet" class="screen"><button class="back" onclick="show('home')">← Inicio</button><h2>Coronilla de la Divina Misericordia</h2><p class="muted">Reza con calma, avanzando una oración cada vez.</p><div class="panel"><div class="notice">La Coronilla se reza con las oraciones iniciales y cinco decenas. En cada decena se ofrece al Padre Eterno la Pasión de Jesús y se repite diez veces la invocación.</div><p><button class="primary" onclick="beginChaplet()">Comenzar la Coronilla</button></p></div></section>
 <section id="chapletReader" class="screen"><button class="back" onclick="show('chaplet')">← Coronilla</button><div class="row"><div><div class="eyebrow">DIVINA MISERICORDIA</div><h2>Coronilla</h2></div><div class="tools"><button onclick="chapletFont(-.1)">A−</button> <button onclick="chapletFont(.1)">A+</button></div></div><div class="panel"><div class="row"><span class="count" id="chapletStage">Oraciones iniciales</span><span class="count" id="chapletPct">0 %</span></div><div class="progress"><span id="chapletBar"></span></div><div id="chapletCounter" class="rep-counter" style="display:none"></div><h3 id="chapletHeading"></h3><div id="chapletText" class="prayer"></div><div class="row"><button class="secondary" id="chapletPrev" onclick="moveChaplet(-1)">Anterior</button><button class="primary" id="chapletNext" onclick="moveChaplet(1)">Siguiente</button></div></div></section>
-<section id="novenas" class="screen"><button class="back" onclick="show('home')">← Inicio</button><h2>Novenas</h2><div class="panel">Una selección inicial de novenas tradicionales, con sus nueve días y progreso guardado.</div></section>
+<section id="novenas" class="screen"><button class="back" onclick="show('home')">← Inicio</button><h2>Novenas</h2><div class="panel"><div class="eyebrow">PRIMERA NOVENA</div><h3>Novena tradicional a la Inmaculada Concepción</h3><p>Preparación para la solemnidad del 8 de diciembre, con las oraciones comunes, la súplica propia de cada día y los gozos tradicionales.</p><p class="muted">La novena se reza habitualmente del 29 de noviembre al 7 de diciembre. También puedes comenzarla en cualquier otra fecha.</p><label for="novenaStartDay">Día por el que deseas comenzar</label><div style="margin:8px 0 14px"><select id="novenaStartDay"><option value="0">Día primero</option><option value="1">Día segundo</option><option value="2">Día tercero</option><option value="3">Día cuarto</option><option value="4">Día quinto</option><option value="5">Día sexto</option><option value="6">Día séptimo</option><option value="7">Día octavo</option><option value="8">Día noveno</option></select></div><p><button class="primary" onclick="startNovenaAtSelectedDay()">Comenzar desde este día</button></p><p><button class="secondary" onclick="openNovena()">Continuar donde lo dejé</button></p><p id="novenaSaved" class="muted"></p></div></section>
+<section id="novenaReader" class="screen"><div class="row" style="margin-bottom:8px"><button class="back" onclick="show('novenas')">← Novenas</button><button class="back" onclick="show('home')">⌂ Inicio</button></div><div class="row"><div><div class="eyebrow">CAMINO DE ORACIÓN</div><h2>Novena a la Inmaculada</h2></div><div class="tools"><button onclick="nfont(-.1)">A−</button> <button onclick="nfont(.1)">A+</button></div></div><div class="panel"><div class="row"><span class="count" id="nDayLabel">Día 1 de 9</span><span class="count" id="nPct">0 %</span></div><div class="progress"><span id="nBar"></span></div><div class="row"><label for="nDay">Jornada</label><select id="nDay" onchange="selectNDay(this.value)"><option value="0">Día 1</option><option value="1">Día 2</option><option value="2">Día 3</option><option value="3">Día 4</option><option value="4">Día 5</option><option value="5">Día 6</option><option value="6">Día 7</option><option value="7">Día 8</option><option value="8">Día 9</option></select></div><h3 id="nHeading">Señal de la Cruz</h3><div id="nText" class="prayer"></div><div class="row" style="margin-top:20px"><button class="secondary" id="nPrev" onclick="nMove(-1)">Anterior</button><button class="primary" id="nNext" onclick="nMove(1)">Siguiente</button></div></div><p class="muted">El avance de esta novena se guarda en este dispositivo.</p></section>
 <section id="devotions" class="screen"><button class="back" onclick="show('home')">← Inicio</button><h2>Santos y devociones</h2><div class="panel">Una selección de devociones tradicionales que iremos incorporando y revisando.</div></section>
 <script>
 const M={
@@ -150,4 +152,81 @@ function drawChaplet(){
 function moveChaplet(n){if(n===1&&chapletIndex===chapletSteps.length-1){show('home');return;}chapletIndex=Math.max(0,Math.min(chapletSteps.length-1,chapletIndex+n));drawChaplet();}
 function chapletFont(n){chapletFs=Math.max(1,Math.min(1.8,chapletFs+n));drawChaplet();}
 
+const NOVENA_DAYS=[
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como preservaste a María del pecado original en su Inmaculada Concepción y a nosotros nos hiciste el gran beneficio de librarnos de él por medio de tu santo Bautismo, así te rogamos humildemente nos concedas la gracia de portarnos siempre como buenos cristianos, regenerados en Ti.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como preservaste a María de todo pecado mortal en toda su vida y a nosotros nos das gracia para evitarlo y el sacramento de la confesión para remediarlo, así te rogamos humildemente, por intercesión de tu Madre Inmaculada, nos concedas la gracia de no cometer nunca pecado mortal y, si cayéremos, salir de él cuanto antes por medio de una buena confesión.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como preservaste a María de todo pecado venial en toda su vida, así te rogamos, por intercesión de tu Madre Inmaculada, nos concedas la gracia de evitar los pecados veniales y procurar cada día mayor pureza y delicadeza de conciencia.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como libraste a María del pecado y le diste dominio perfecto sobre sus pasiones, así te rogamos, por intercesión de tu Madre Inmaculada, nos concedas la gracia de dominar nuestras pasiones y malas inclinaciones, para servirte con verdadera libertad de espíritu.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como desde el primer instante de su Concepción diste a María más gracia que a todos los santos y ángeles, así te rogamos, por intercesión de tu Madre Inmaculada, nos inspires aprecio de la divina gracia y nos concedas aumentarla con nuestras buenas obras y los santos sacramentos, especialmente la Comunión.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como desde el primer instante infundiste en María las virtudes sobrenaturales y los dones del Espíritu Santo, así te suplicamos, por intercesión de tu Madre Inmaculada, nos concedas abundancia de esos dones y virtudes para vencer las tentaciones y vivir dignamente nuestra vocación cristiana.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como diste a María una pureza y castidad eximia, por la cual es llamada Virgen de las Vírgenes, así te suplicamos, por intercesión de tu Madre Inmaculada, nos concedas la virtud de la castidad, que no se puede conservar sin tu gracia.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como diste a María una ardentísima caridad y amor de Dios sobre todas las cosas, así te rogamos, por intercesión de tu Madre Inmaculada, nos concedas un amor sincero a Ti, nuestro verdadero bien, y que antes queramos perder todas las cosas que ofenderte con un solo pecado.",
+"¡Oh Santísimo Hijo de María Inmaculada y benignísimo Redentor nuestro! Así como has concedido a María la gracia de ir al cielo y ocupar el primer lugar después de Ti, así te suplicamos, por intercesión de tu Madre Inmaculada, nos concedas una buena muerte, recibir bien los últimos sacramentos y llegar al cielo para gozar de tu compañía y de la de nuestra Madre."
+];
+const N_ACTO="Señor mío Jesucristo, Dios y hombre verdadero. Ante vuestra divina presencia reconozco que he pecado muchas veces y, porque os amo sobre todas las cosas, me pesa de haberos ofendido. Ayudado de vuestra divina gracia, propongo no volver a caer más, confesarme y cumplir la penitencia que el confesor me imponga. Amén.";
+const N_COMUN=`Dios te salve, María, llena de gracia y bendita más que todas las mujeres, Virgen singular, Virgen soberana y perfecta, elegida para Madre de Dios y preservada por ello de toda culpa desde el primer instante de tu Concepción. Así como por Eva nos vino la muerte, así nos viene la vida por ti, que por la gracia de Dios has sido elegida para ser Madre del nuevo pueblo que Jesucristo ha formado con su sangre.
+
+A ti, purísima Madre, venimos confiados y suplicantes en esta novena, para rogarte que nos concedas ser verdaderos hijos tuyos y de tu Hijo Jesucristo, libres de toda mancha de pecado. Acuérdate, Virgen Santísima, que jamás se ha oído decir que uno solo de cuantos han acudido a tu protección haya sido desamparado. No me dejes tampoco a mí; ayúdame a crecer cada día en tu verdadera devoción. Alcánzame estas gracias: no cometer jamás pecado mortal, un gran aprecio de la virtud cristiana y una buena muerte. Concédeme también la gracia particular que te pido, si es para mayor gloria de Dios y bien de mi alma. Amén.`;
+const N_GOZOS=`Para dar Luz inmortal,
+siendo Vos Alba del Día:
+Sois concebida, María,
+sin pecado original.
+
+Ave sois, Eva trocada,
+sin el ay de aquella pena:
+¿cómo os dirá Gracia plena
+quien os busca maculada?
+Si lo dice la Embajada
+del Ministro Celestial:
+Sois concebida, María,
+sin pecado original.
+
+De la harina sois la Flor
+para el Pan Sacramentado,
+que nunca tuvo salvado
+la masa del Salvador.
+Sois concebida, María,
+sin pecado original.
+
+Dice que sois toda hermosa,
+en sus cantares un Dios,
+no hallando mácula en Vos
+para ser su amada esposa.
+Sois concebida, María,
+sin pecado original.
+
+Pues pudo elegiros tal
+el que para Madre os cría:
+Sois concebida, María,
+sin pecado original.
+
+V. En tu Concepción fuiste Inmaculada.
+R. Ruega por nosotros al Padre, cuyo Hijo diste a luz.`;
+const N_FINAL="Bendita sea tu pureza y eternamente lo sea, pues todo un Dios se recrea en tan graciosa belleza. A ti, celestial Princesa, Virgen sagrada María, te ofrezco desde este día alma, vida y corazón. Mírame con compasión, no me dejes, Madre mía. Amén.";
+let nDay=0,nStep=0,nFont=1.25,nSteps=[];
+function makeNSteps(){const d=NOVENA_DAYS[nDay];nSteps=[['Señal de la Santa Cruz',`Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro.
+En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.`],['Acto de contrición',N_ACTO],['Oración para todos los días',N_COMUN],['Oración propia del día '+(nDay+1),d],['Tres Padrenuestros, Avemarías y Glorias',`Reza tres veces, en honor de la Santísima Trinidad:
+
+Padrenuestro.
+Avemaría.
+Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.`],['Petición particular','Presenta en silencio a la Inmaculada Concepción la gracia que deseas alcanzar, si es para mayor gloria de Dios y bien de tu alma.'],['Gozos a la Inmaculada Concepción · 1762',N_GOZOS],['Oración final',N_FINAL]];}
+function openNovena(){const saved=localStorage.getItem('caminoNovenaDay');nDay=Number(saved===null?document.getElementById('novenaStartDay').value:saved);nStep=Number(localStorage.getItem('caminoNovenaStep')||0);makeNSteps();drawN();show('novenaReader')}
+function startNovenaAtSelectedDay(){nDay=Number(document.getElementById('novenaStartDay').value);nStep=0;makeNSteps();drawN();show('novenaReader')}
+function drawN(){let s=nSteps[nStep];document.getElementById('nDay').value=String(nDay);document.getElementById('nDayLabel').textContent='Día '+(nDay+1)+' de 9 · Paso '+(nStep+1)+' de '+nSteps.length;let pct=Math.round(((nDay+nStep/nSteps.length)/9)*100);document.getElementById('nPct').textContent=pct+' %';document.getElementById('nBar').style.width=pct+'%';document.getElementById('nHeading').textContent=s[0];let t=document.getElementById('nText');t.textContent=s[1];t.style.fontSize=nFont+'rem';document.getElementById('nPrev').disabled=nDay===0&&nStep===0;document.getElementById('nNext').textContent=nStep===nSteps.length-1?(nDay===8?'Finalizar jornada':'Completar día'):'Siguiente';localStorage.setItem('caminoNovenaDay',String(nDay));localStorage.setItem('caminoNovenaStep',String(nStep));document.getElementById('novenaSaved').textContent='Último avance: día '+(nDay+1)+' de 9.'}
+function selectNDay(v){nDay=Number(v);nStep=0;makeNSteps();drawN()}
+function nMove(dir){if(dir>0){if(nStep<nSteps.length-1)nStep++;else if(nDay<8){nDay++;nStep=0;makeNSteps()}else{nStep=nSteps.length-1;alert('Has completado los nueve días de la novena. ¡Que la Inmaculada te acompañe!')}}else if(nStep>0)nStep--;else if(nDay>0){nDay--;makeNSteps();nStep=nSteps.length-1}drawN()}
+function nfont(v){nFont=Math.max(1,Math.min(1.8,nFont+v));drawN()}
+
+function updateNovenaSeason(){
+ const now=new Date(), m=now.getMonth(), d=now.getDate();
+ const inSeason=m===10 && d>=29 || m===11 && d<=7;
+ const banner=document.getElementById('novenaSeasonBanner');
+ if(banner) banner.style.display=inSeason?'block':'none';
+ if(inSeason){const day=m===10?d-29:d+1;const picker=document.getElementById('novenaStartDay');if(picker)picker.value=String(Math.max(0,Math.min(8,day)));}
+ const saved=localStorage.getItem('caminoNovenaDay');
+ const status=document.getElementById('novenaSaved');
+ if(status && saved!==null) status.textContent='Último avance guardado: día '+(Number(saved)+1)+' de 9.';
+}
+
+updateNovenaSeason();
 </script></body></html>
